@@ -46,6 +46,16 @@ class TestPlateElement(unittest.TestCase):
                     err_msg=f"F1 mismatch in example {case}"
                 )
 
+    def test_F2(self):
+        for case, (element, F1, F2, F3) in enumerate(self.tests, start=1):
+            with self.subTest(case=case):
+                actual = element.getF2()
+                self.assertEqual(actual.shape, (2,))
+                np.testing.assert_allclose(
+                    actual, F2, rtol=1e-9, atol=1e-10,
+                    err_msg=f"F2 mismatch in example {case}"
+                )
+
 
 if __name__ == "__main__":
     unittest.main()
